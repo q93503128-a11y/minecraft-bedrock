@@ -38,7 +38,8 @@
 - 패키지: `build/GT-RPG_0.1.0.mcaddon`; SHA-256 `a1915b1a70c1ede5287d0d4527059864071a9e17e095aef1f8178985bd964526`.
 - `zizmor .github/workflows/gt-rpg-test-build.yml` — PASS, findings 없음. 도구는 offline mode 경고를 표시함.
 - `git diff --check` — PASS.
-- GitHub-hosted workflow 실행 결과는 push 후 별도로 조회한다. BDS 자동 실행/Script API 로딩, Minecraft pack import/runtime, 모바일·멀티플레이 및 Blockbench 시각 검수는 NOT_RUN.
+- GitHub Actions push run for implementation commit `d866ee0ec0d7d632e095db5908ddfb6896ee1b94` completed `success` ([run 46221565569](https://github.com/q93503128-a11y/minecraft-bedrock/actions/runs/46221565569)). 이후 project 변경도 같은 workflow 대상.
+- BDS 자동 실행/Script API 로딩, Minecraft pack import/runtime, 모바일·멀티플레이 및 Blockbench 시각 검수는 NOT_RUN.
 
 ## 2026-11-24 밸런스 작업
 - [BALANCE.md](BALANCE.md)에 성장·전투·장비·위협도·XP 및 직업별 DPS 목표의 1차 가안을 기록.
