@@ -1,12 +1,17 @@
 # GT RPG — 현재 상태 / 재개 지점
 
-**갱신:** 2026-11-24  
-**구분:** DESIGN_RECORDED / SOURCE_NOT_CREATED / RUNTIME_NOT_RUN  
+**갱신:** 2026-11-29
+**구분:** M0_G0_SOURCE_CREATED / STATIC_PASS / PACKAGE_PASS / ENGINE_NOT_RUN
 **저장소:** `q93503128-a11y/minecraft-bedrock`의 `projects/gt-rpg/`
 
 ## 현재 실제 상태
+- M0-G0 범위의 최소 BP/RP, stable Script API manifest dependency, 정적 검사/테스트/재현 패키징 도구, 자산 원본 폴더와 프로젝트 전용 GitHub Actions가 추가됨. 게임 콘텐츠는 추가하지 않음.
+- 선택 버전/도구 근거: [M0-G0.md](docs/M0-G0.md). 최신 공개 리테일 26.63, `@minecraft/server` 2.11.0, manifest format 2, namespace `gt_rpg`, pack version 0.1.0.
+- 자동 검증 및 패키지 결과: 작업 종료 전 실행한 명령과 결과를 아래 M0-G0 기록에 추가한다. 패키지는 `build/GT-RPG_0.1.0.mcaddon`에 생성되며 `build/`는 Git ignore 대상.
+- 로컬 Windows Bedrock 패키지 `1.26.6501.0`은 확인했으나 공개 26.63과의 정확한 빌드 매핑은 미확인. Blockbench 5.1.6 설치 확인, GUI는 실행하지 않음. BDS 미설치, Minecraft import/runtime 및 모바일 검증 NOT_RUN.
+- 다음 재개 지점: G1 입력·무기 최소 재현 시험 설계/구현. 이번 M0-G0 승인에 포함되지 않아 시작하지 않음.
 - 2026-11-20 거절된 이전 GT RPG 0.1.0 프로토타입은 `0a592e1`에서 삭제되었음. 그 시험판 기능·UI는 새 GT RPG 구현으로 세지 않음.
-- 이번 기록은 채팅에서 협의한 기획을 문서로 정리한 것이며 **BP/RP·스크립트·모델·실행 패키지 아직 없음**.
+- 기존 폐기 프로토타입의 파일/동작을 복원하지 않음. 현재 BP/RP는 빈 콘텐츠 기반이며 예전 기능을 포함하지 않음.
 - 실제 Bedrock 게임 구동/기능/모바일 렌더/멀티플레이/성능 테스트: **전부 NOT_RUN**. 외부 애드온 실제 설치 검증도 NOT_RUN.
 - 같은 저장소의 `projects/rpg-survival/`은 **별개 기존 프로젝트**이고 이 기획을 덮어쓰지 않음.
 - 문서 목록은 PROJECT.md 인덱스 참조.
@@ -26,7 +31,14 @@
 4. 모델/텍스처/애니메이션은 외부 디자인 참고와 자체 제작 원본을 바탕으로 실제 게임에서 반복 검수.
 5. 단계별 구현 후 BDS·모바일 멀티 테스트. 결과와 미실행 항목을 구분하여 기록.
 
-**현재 사용자 지시: 기획 보존 및 완성. 구현 시작 지시를 받기 전에는 코딩 금지.**
+**현재 작업 범위: M0-G0 기반 구축. G1 이후는 별도 승인 전 착수하지 않음.**
+
+## 2026-11-29 M0-G0 자동 검증 결과
+- `npm run check` — PASS: Python unittest 2개, JSON/manifest/UUID/BP-to-RP 참조/안정 API dependency 검사, `node --check`, deterministic 패키지 2회 해시 비교, 기본 `.mcaddon` 생성.
+- 패키지: `build/GT-RPG_0.1.0.mcaddon`; SHA-256 `a1915b1a70c1ede5287d0d4527059864071a9e17e095aef1f8178985bd964526`.
+- `zizmor .github/workflows/gt-rpg-test-build.yml` — PASS, findings 없음. 도구는 offline mode 경고를 표시함.
+- `git diff --check` — PASS.
+- GitHub-hosted workflow 실행 결과는 push 후 별도로 조회한다. BDS 자동 실행/Script API 로딩, Minecraft pack import/runtime, 모바일·멀티플레이 및 Blockbench 시각 검수는 NOT_RUN.
 
 ## 2026-11-24 밸런스 작업
 - [BALANCE.md](BALANCE.md)에 성장·전투·장비·위협도·XP 및 직업별 DPS 목표의 1차 가안을 기록.

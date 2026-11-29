@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "GT RPG v0.1.0 [RP]",
+    "description": "GT RPG의 리소스를 제공합니다.",
+    "uuid": "87bb1837-a3cc-423b-b595-f9b7b587f757",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 26, 63]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "84ea562a-9f57-4122-9c8e-694ba7c37dfd",
+      "version": [0, 1, 0]
+    }
+  ]
+}
