@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": { "identifier": "gt_rpg:training_bow" },
+    "components": {
+      "minecraft:display_name": { "value": "검수용 활" },
+      "minecraft:icon": "gt_rpg:training_bow",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 1,
+      "minecraft:cooldown": { "category": "gt_rpg_test_bow_attack", "duration": 0.6, "type": "attack" },
+      "minecraft:swing_duration": 0.3,
+      "minecraft:use_animation": "bow",
+      "minecraft:use_modifiers": { "use_duration": 72000, "movement_modifier": 0.35 },
+      "minecraft:shooter": {
+        "ammunition": [
+          { "item": "minecraft:arrow", "search_inventory": true, "use_in_creative": true }
+        ],
+        "max_draw_duration": 1.2,
+        "scale_power_by_draw_duration": true,
+        "charge_on_draw": false
+      }
+    }
+  }
+}

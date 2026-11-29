@@ -1,18 +1,19 @@
 # GT RPG — 현재 상태 / 재개 지점
 
 **갱신:** 2026-11-29
-**구분:** M0_G0_SOURCE_CREATED / STATIC_PASS / PACKAGE_PASS / ENGINE_NOT_RUN
+**구분:** M0_G1_BUILT / STATIC_PASS / PACKAGE_PASS / ENGINE_REVIEW_PENDING / REMOTE_CI_PENDING
 **저장소:** `q93503128-a11y/minecraft-bedrock`의 `projects/gt-rpg/`
 
 ## 현재 실제 상태
-- M0-G0 범위의 최소 BP/RP, stable Script API manifest dependency, 정적 검사/테스트/재현 패키징 도구, 자산 원본 폴더와 프로젝트 전용 GitHub Actions가 추가됨. 게임 콘텐츠는 추가하지 않음.
-- 선택 버전/도구 근거: [M0-G0.md](docs/M0-G0.md). 최신 공개 리테일 26.63, `@minecraft/server` 2.11.0, manifest format 2, namespace `gt_rpg`, pack version 0.1.0.
-- 자동 검증 및 패키지 결과: 작업 종료 전 실행한 명령과 결과를 아래 M0-G0 기록에 추가한다. 패키지는 `build/GT-RPG_0.1.0.mcaddon`에 생성되며 `build/`는 Git ignore 대상.
+- M0-G0 기반 위에 M0-G1의 네 대표 무기, 입력/공격 시험 스크립트, 지팡이 투사체, 자체 텍스처/geometry/attachable, 확장 정적 검사와 프로젝트 전용 GitHub Actions가 추가됨.
+- 선택 버전/도구 근거: [M0-G0.md](docs/M0-G0.md), [M0-G1.md](docs/M0-G1.md). 최신 공개 리테일 26.63, stable `@minecraft/server` 2.11.0, manifest format 2, namespace `gt_rpg`, 현재 pack version 0.2.0. BP/RP UUID는 G0에서 유지.
+- 자동 검증: `npm run check` PASS (Python unittest 3개, 3개 JS 파일 구문/상대 import, BP/RP JSON·manifest·아이템/attachable/geometry 바인딩·UV/텍스처 참조 검사). 결정적 `.mcaddon` 패키징 PASS. 로컬 `zizmor`는 오프라인 모드에서 finding 없음(기존 suppression 1건).
+- 패키지: `build/GT-RPG_0.2.0.mcaddon`, SHA-256 `4166a20c717a18c3ae1f91090be3485c8ea68cc76883ede26527c69919febace`. 산출물은 Git에 올리지 않는다.
 - 로컬 Windows Bedrock 패키지 `1.26.6501.0`은 확인했으나 공개 26.63과의 정확한 빌드 매핑은 미확인. Blockbench 5.1.6 설치 확인, GUI는 실행하지 않음. BDS 미설치, Minecraft import/runtime 및 모바일 검증 NOT_RUN.
-- 다음 재개 지점: G1 입력·무기 최소 재현 시험 설계/구현. 이번 M0-G0 승인에 포함되지 않아 시작하지 않음.
+- 다음 재개 지점: 사용자가 v0.2.0을 새 임시 Creative 월드에서 직접 검수하고 결과를 전달한다. G1 판정 전 G2로 넘어가지 않는다.
 - 2026-11-20 거절된 이전 GT RPG 0.1.0 프로토타입은 `0a592e1`에서 삭제되었음. 그 시험판 기능·UI는 새 GT RPG 구현으로 세지 않음.
 - 기존 폐기 프로토타입의 파일/동작을 복원하지 않음. 현재 BP/RP는 빈 콘텐츠 기반이며 예전 기능을 포함하지 않음.
-- 실제 Bedrock 게임 구동/기능/모바일 렌더/멀티플레이/성능 테스트: **전부 NOT_RUN**. 외부 애드온 실제 설치 검증도 NOT_RUN.
+- G0 PC 월드 진입: **PASS (사용자 보고, v0.1.0)**. G1 v0.2.0 실제 게임 구동/입력/1·3인칭 무기/모바일 렌더/멀티플레이/성능: **NOT_RUN — 사용자 검수 대기**. 정확한 Script API 로딩 로그와 BDS 자동 실행은 **미확인/NOT_RUN**.
 - 같은 저장소의 `projects/rpg-survival/`은 **별개 기존 프로젝트**이고 이 기획을 덮어쓰지 않음.
 - 문서 목록은 PROJECT.md 인덱스 참조.
 
@@ -24,14 +25,24 @@
 - 궁수·암살자·네크로맨서·사제에 대한 이후 사용자 수정사항 반영
 - 기술 제약/수치 가안/미검증 과제 문서로 분리
 
-## 다음 작업(개발 시작 승인이 있을 때만)
-1. 최신 Bedrock 안정 버전·Script API 및 외부 게임/애드온 사례 조사, 개발 목표 버전 결정.
-2. **전체 기능 구현 전** 모바일/PC 입력·활 좌클릭/사격·바닐라 무기 사용/스탯 피해 계산의 최소 실험부터 수행.
-3. 9직업 진행 저장·스탯·가방·장비·액티브의 공통 데이터 모델 설계 및 경계 조건 검증.
-4. 모델/텍스처/애니메이션은 외부 디자인 참고와 자체 제작 원본을 바탕으로 실제 게임에서 반복 검수.
-5. 단계별 구현 후 BDS·모바일 멀티 테스트. 결과와 미실행 항목을 구분하여 기록.
+## 다음 재개 지점
+1. 사용자가 `docs/M0-G1.md`의 절차대로 v0.2.0을 새 임시 Creative 월드(실험 기능 OFF)에 직접 가져와 Content Log와 네 무기의 1·3인칭 장착/입력/명중/애니메이션을 확인한다.
+2. 바닐라 검·도구·활·쇠뇌 및 오프핸드 액션 인장, 활 장전/발사, 지팡이 투사체, 무기 교체 중 쿨타임, 모바일 터치 결과를 알려 준다.
+3. 사용자 결과를 STATUS와 M0-G1 기록에 반영하고 G1 판정만 갱신한다. G1 판정 전에는 G2 이후로 진입하지 않는다.
 
-**현재 작업 범위: M0-G0 기반 구축. G1 이후는 별도 승인 전 착수하지 않음.**
+**현재 작업 범위: M0-G1 입력·무기 프로토타입. 사용자의 직접 검수 후 G1 판정을 갱신하며, G2 이후는 별도 승인 전 착수하지 않음.**
+
+## 2026-11-29 M0-G1 자동 검증 및 사용자 재개 지점
+
+- `npm run check` — PASS: 자산 생성, Python unittest 3개, validator (3 JS modules, 5 items, 4 attachables, 8 geometries, attachable slot bindings, prototype atlas UV bounds, local textures and prototype references), `.mcaddon` 빌드.
+- 패키지 `build/GT-RPG_0.2.0.mcaddon`; SHA-256 `4166a20c717a18c3ae1f91090be3485c8ea68cc76883ede26527c69919febace`. 빌드 결과는 프로젝트 `.gitignore`에서 제외됨.
+- `zizmor .github/workflows/gt-rpg-test-build.yml` — PASS, findings 없음(1 suppressed). 기본 오프라인 모드 경고가 있어 온라인 audit은 실행되지 않음.
+- `git diff --check` — PASS (저장소의 LF→CRLF 안내 경고만 표시).
+- 최신 원격 `main` 확인: `7bb0e46c48e0e93d4f4a468c6b7e2534097b367e`. 구현 커밋 및 GitHub Actions 결과는 push/원격 확인 후 기입한다.
+- 실행/미실행 항목: 게임 import/runtime, 정확한 스크립트 로딩 로그, 1·3인칭 실기 렌더/애니메이션, 입력·전투 판정, BDS, 모바일, 멀티플레이는 **NOT_RUN**. G0 PC 월드 진입만 사용자가 v0.1.0에서 보고한 PASS다.
+- G1 기획/기술 근거, 자체 에셋, 무기별 제작 의도 및 수동 재현 절차: [docs/M0-G1.md](docs/M0-G1.md).
+- 사용자는 새 임시 Creative 월드와 실험 기능 OFF 상태에서 패키지를 가져와 Script Content Log, 무기 발급, 공격/사용 입력, 바닐라 장비/오프핸드 인장, 활 차지/발사, 지팡이 투사체, 쿨타임·무기 교체, 1·3인칭 크기/그립/모션을 확인한다. 모바일은 별도 기기 확인이 필요하다.
+- 다음 작업은 사용자 G1 검수 피드백을 기록하고 해당 관문만 판정하는 것이다. 월드 진입만으로 스크립트/시각/전투 입력 PASS를 추론하지 않는다.
 
 ## 2026-11-29 M0-G0 자동 검증 결과
 - `npm run check` — PASS: Python unittest 2개, JSON/manifest/UUID/BP-to-RP 참조/안정 API dependency 검사, `node --check`, deterministic 패키지 2회 해시 비교, 기본 `.mcaddon` 생성.

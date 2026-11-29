@@ -1,0 +1,30 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "gt_rpg:arcane_bolt",
+      "is_experimental": false,
+      "is_summonable": true,
+      "is_spawnable": false
+    },
+    "components": {
+      "minecraft:collision_box": { "width": 0.22, "height": 0.22 },
+      "minecraft:dimension_bound": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+      "minecraft:projectile": {
+        "anchor": "middle",
+        "gravity": 0.0,
+        "power": 1.8,
+        "inertia": 1.0,
+        "liquid_inertia": 0.99,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "on_hit": {
+          "impact_damage": { "damage": 4, "knockback": false, "destroy_on_hit": true, "difficulty_randomization": "none" },
+          "remove_on_hit": {}
+        }
+      }
+    }
+  }
+}

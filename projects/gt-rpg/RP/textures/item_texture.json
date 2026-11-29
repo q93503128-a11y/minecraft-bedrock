@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "GT RPG",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "gt_rpg:training_sword": {
+      "textures": "textures/items/training_sword"
+    },
+    "gt_rpg:training_greatsword": {
+      "textures": "textures/items/training_greatsword"
+    },
+    "gt_rpg:training_bow": {
+      "textures": "textures/items/training_bow"
+    },
+    "gt_rpg:training_staff": {
+      "textures": "textures/items/training_staff"
+    },
+    "gt_rpg:practice_skill_rune": {
+      "textures": "textures/items/practice_skill_rune"
+    },
+    "gt_rpg:arcane_bolt": {
+      "textures": "textures/items/arcane_bolt"
+    }
+  }
+}

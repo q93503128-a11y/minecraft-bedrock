@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": { "identifier": "gt_rpg:practice_skill_rune" },
+    "components": {
+      "minecraft:display_name": { "value": "검수용 액션 인장" },
+      "minecraft:icon": "gt_rpg:practice_skill_rune",
+      "minecraft:max_stack_size": 1,
+      "minecraft:allow_off_hand": { "value": true },
+      "minecraft:food": { "nutrition": 0, "saturation_modifier": 0, "can_always_eat": true },
+      "minecraft:use_animation": "none",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:item": {
+    "description": { "identifier": "gt_rpg:training_sword" },
+    "components": {
+      "minecraft:display_name": { "value": "검수용 한손검" },
+      "minecraft:icon": "gt_rpg:training_sword",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 4,
+      "minecraft:cooldown": { "category": "gt_rpg_test_sword_attack", "duration": 0.38, "type": "attack" },
+      "minecraft:swing_duration": 0.28,
+      "minecraft:food": { "nutrition": 0, "saturation_modifier": 0, "can_always_eat": true },
+      "minecraft:use_animation": "none",
+      "minecraft:use_modifiers": { "use_duration": 0.05, "movement_modifier": 1.0 }
+    }
+  }
+}

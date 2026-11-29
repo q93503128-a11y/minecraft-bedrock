@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.gt_rpg.training_sword": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    },
+    "controller.render.gt_rpg.training_greatsword": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    },
+    "controller.render.gt_rpg.training_staff": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    },
+    "controller.render.gt_rpg.training_bow": {
+      "arrays": {
+        "geometries": {
+          "array.bow_frames": [
+            "Geometry.frame_0",
+            "Geometry.frame_1",
+            "Geometry.frame_2",
+            "Geometry.frame_3"
+          ]
+        }
+      },
+      "geometry": "array.bow_frames[variable.bow_frame]",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    }
+  }
+}

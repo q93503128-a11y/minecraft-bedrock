@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gt_rpg:training_greatsword",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/models/weapons/training_greatsword" },
+      "geometry": { "default": "geometry.gt_rpg.training_greatsword" },
+      "render_controllers": ["controller.render.gt_rpg.training_greatsword"]
+    }
+  }
+}

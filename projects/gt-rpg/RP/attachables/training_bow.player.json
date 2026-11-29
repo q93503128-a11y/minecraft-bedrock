@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gt_rpg:training_bow",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/models/weapons/training_bow" },
+      "geometry": {
+        "frame_0": "geometry.gt_rpg.bow_frame_0",
+        "frame_1": "geometry.gt_rpg.bow_frame_1",
+        "frame_2": "geometry.gt_rpg.bow_frame_2",
+        "frame_3": "geometry.gt_rpg.bow_frame_3"
+      },
+      "scripts": {
+        "pre_animation": ["variable.bow_frame = math.clamp(math.floor(query.item_in_use_duration / 0.3), 0, 3);"]
+      },
+      "render_controllers": ["controller.render.gt_rpg.training_bow"]
+    }
+  }
+}

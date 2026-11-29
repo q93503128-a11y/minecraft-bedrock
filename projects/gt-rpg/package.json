@@ -1,6 +1,6 @@
 {
   "name": "gt-rpg-bedrock-addon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "GT RPG Bedrock add-on source and project-local validation tools.",
@@ -8,9 +8,10 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "assets": "python tools/generate_assets.py",
     "validate": "python tools/validate.py",
     "test": "python -m unittest discover -s tests -v",
-    "build": "python tools/build_addon.py",
-    "check": "npm test && npm run validate && npm run build"
+    "build": "npm run assets && python tools/build_addon.py",
+    "check": "npm run assets && npm test && npm run validate && python tools/build_addon.py"
   }
 }
