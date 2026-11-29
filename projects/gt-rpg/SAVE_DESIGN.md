@@ -49,5 +49,8 @@
 - 검색 확인 근거(2026-11-25): [World](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable), [ItemStack](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/itemstack?view=minecraft-bedrock-stable), [Entity](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable), [PlayerSpawnAfterEvent](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/playerspawnafterevent?view=minecraft-bedrock-stable), [Building Multiplayer-Aware Scripts](https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/multiplayer-scripts?view=minecraft-bedrock-stable), [Scripting V2 Overview](https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/v2-overview?view=minecraft-bedrock-stable). 공개 검색 결과는 dynamic property/byte count/clone, initialSpawn(접속 첫 스폰이지 월드 생애 첫 접속을 뜻하지 않음), 이벤트 및 초기화 지연 필요를 뒷받침. 실제 디스크 내구성/원자적 다중 키 저장/아이템 전체 직렬화/버전 호환의 증명 아님.
 
 ## 추가 감사 경계 사항
-- 야생 사망에서 보유 RPG 장비 및 RPG 가방 전체 보존은 확정. 일반 인벤의 RPG 각인서/회복 포션/전용 재료까지 장비와 동일하게 보존할지는 미결정. 기존 바닐라 인벤 사망 규칙을 적용하는 안을 검토하되 사용자 승인 전 확정하지 않는다. 지면/상자 등 플레이어 소유가 아닌 외부 보관 상태는 사망 보존에 따른 재지급 대상이 아님. 세션 사망 및 PvP 복구의 기존 별도 원칙 유지.
-- XP 정산 시 발생 당시 직업/현재 활성 직업/직업 변경 revision 검증 필요. 현재 직업만 XP라는 확정 요구와 과거 교전 기록이 충돌할 수 있으므로 SYSTEMS 8절 경계 및 DEVELOPMENT_PLAN 추가 감사 참조. M1 전에 결정, 임의 XP 이전 금지.
+- 야생 사망은 보유 RPG 장비와 RPG 가방 전체 보존. 일반 인벤의 RPG 각인서/포션/재료는 바닐라 사망 규칙을 적용하는 최신 처리안. 지면/상자 등 외부 아이템 재지급 금지. 던전/승급 및 PvP 별도 정책 유지.
+- XP 정산은 SYSTEMS 14.1 기준: 발생 당시 직업 및 활성화 세대와 현재 값 일치 시 해당 직업에 전량 1회 지급. 개인 아이템 보상 기여 별도 평가. 실제 중복/잔류 공격 시험 필수.
+
+## 최신 세션 및 소비품 처리
+SYSTEMS 14.2~14.3의 초기 시험값(던전 1~4/12블록/120초, 재접속60초, PvP30초, 개인 포기 보상/상자 자격, 포션 CD·PvP 스냅샷) 적용. 사용자 확정 메커니즘 우선, 수치·실기 미검증. 외부 에셋 확보 제외 및 Bedrock 유지.
