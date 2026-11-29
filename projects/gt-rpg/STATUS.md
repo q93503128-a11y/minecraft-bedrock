@@ -1,7 +1,7 @@
 # GT RPG — 현재 상태 / 재개 지점
 
 **갱신:** 2026-11-29
-**구분:** M0_G1_BUILT / STATIC_PASS / PACKAGE_PASS / ENGINE_REVIEW_PENDING / REMOTE_CI_PENDING
+**구분:** M0_G1_BUILT / STATIC_PASS / PACKAGE_PASS / ENGINE_REVIEW_PENDING / REMOTE_CI_PASS
 **저장소:** `q93503128-a11y/minecraft-bedrock`의 `projects/gt-rpg/`
 
 ## 현재 실제 상태
@@ -38,7 +38,7 @@
 - 패키지 `build/GT-RPG_0.2.0.mcaddon`; SHA-256 `4166a20c717a18c3ae1f91090be3485c8ea68cc76883ede26527c69919febace`. 빌드 결과는 프로젝트 `.gitignore`에서 제외됨.
 - `zizmor .github/workflows/gt-rpg-test-build.yml` — PASS, findings 없음(1 suppressed). 기본 오프라인 모드 경고가 있어 온라인 audit은 실행되지 않음.
 - `git diff --check` — PASS (저장소의 LF→CRLF 안내 경고만 표시).
-- 최신 원격 `main` 확인: `7bb0e46c48e0e93d4f4a468c6b7e2534097b367e`. 구현 커밋 및 GitHub Actions 결과는 push/원격 확인 후 기입한다.
+- 구현 커밋 `8ccb84cc784ac11be79edfd68b53aea54e667b2f`를 `main`에 푸시했고 원격 `refs/heads/main`의 SHA와 일치함을 확인했다. 프로젝트 GitHub Actions **success**: [run 46231929909](https://github.com/q93503128-a11y/minecraft-bedrock/actions/runs/46231929909).
 - 실행/미실행 항목: 게임 import/runtime, 정확한 스크립트 로딩 로그, 1·3인칭 실기 렌더/애니메이션, 입력·전투 판정, BDS, 모바일, 멀티플레이는 **NOT_RUN**. G0 PC 월드 진입만 사용자가 v0.1.0에서 보고한 PASS다.
 - G1 기획/기술 근거, 자체 에셋, 무기별 제작 의도 및 수동 재현 절차: [docs/M0-G1.md](docs/M0-G1.md).
 - 사용자는 새 임시 Creative 월드와 실험 기능 OFF 상태에서 패키지를 가져와 Script Content Log, 무기 발급, 공격/사용 입력, 바닐라 장비/오프핸드 인장, 활 차지/발사, 지팡이 투사체, 쿨타임·무기 교체, 1·3인칭 크기/그립/모션을 확인한다. 모바일은 별도 기기 확인이 필요하다.
