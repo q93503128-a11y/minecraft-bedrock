@@ -1,6 +1,6 @@
 # GT RPG — Minecraft Bedrock 생존 RPG
 
-> **상태: 기획 정본 + M0-G1 입력·무기 시각 프로토타입 / 정적·패키지 검증 후 사용자 게임 검수 대기**
+> **상태: 기획 정본 + M0-G1 독립 한손검 attachable 시험 팩 작성·정적/패키지/BDS BP 로딩 검증 / 실제 클라이언트 검수 대기**
 > 이 프로젝트는 기존 `projects/rpg-survival/`과 별도이다. 2026-11-20 폐기된 GT RPG 0.1.0 시험판의 소스·UI·검증 결과를 현재 구현으로 간주하지 않는다.
 
 ## 목표
@@ -26,6 +26,7 @@ Minecraft **Bedrock Edition**의 바닐라 생존(채굴·건축·탐험·제작
 - [DECISIONS.md](DECISIONS.md): 확정사항/수치 가안/추후 결정 및 충돌 정리.
 - [REFERENCES.md](REFERENCES.md): 기존 대화에서 참고한 사례와 구현 전 재조사 과제.
 - [STATUS.md](STATUS.md): 실제 GitHub 상태, 실행·검증 결과, 다음 작업.
+- [tests/client-attachable-sword/README.md](tests/client-attachable-sword/README.md): 독립 클라이언트 attachable 검의 소스·재현 빌드·사용자 게임 검사 절차.
 
 ## 작업 계약
 1. **명시적으로 구현 시작을 지시받기 전까지 코드·BP/RP·에셋 제작 금지.** 현재 목표는 기획 보존.
@@ -58,3 +59,8 @@ SYSTEMS 14절과 DEVELOPMENT_PLAN 최신 절 우선. M0-G0 기반을 이어 M0-G
 - 이번 승인으로 추가한 것은 대표 무기 4종(한손검/대검/활/지팡이), 자체 텍스처·모델·attachable, 입력/공격/액티브/쿨타임 피드백, 바닐라 장비 입력 관찰용 오프핸드 테스트 인장뿐이다. 테스트 인장은 최종 조작 결정이 아니다.
 - 다음 재개 지점은 [docs/M0-G1.md](docs/M0-G1.md) 절차에 따른 사용자의 새 v0.2.0 임시 월드 검수다. 실제 입력 충돌, 무기 1·3인칭 화면/애니메이션, 활 발사와 지팡이 투사체, 터치를 확인해 피드백을 기록한다.
 - 사용자 검수 전에는 G1 통과로 판정하거나 G2 이후 기능으로 확장하지 않는다.
+
+## 2026-12-03 M0-G1 독립 한손검 클라이언트 시험
+- 이 작업의 범위는 `tests/client-attachable-sword/`의 `gt_rpg_visual_test:prototype_sword` 한 아이템뿐이다. 기존 G1 v0.2.0 BP/RP, UUID, 구현 소스와 기획은 변경하지 않았다.
+- 자체 Blockbench Headless MCP 모델, 32x32 텍스처, item-slot bone binding, 1·3인칭 hold 포즈, 0.7초 attack clip, 아이콘/현지화 및 독립 BP/RP가 추가됐다. `minecraft:swing_duration`은 `{ "value": 0.3 }`이고, 커스텀 attack clip은 자동 트리거되지 않는다.
+- 정적 98개 검사와 MCT 0.21.0 `main`/`addon` 결과, 재현 빌드 및 BDS 시험은 STATUS와 테스트 README에 기록한다. BDS는 테스트 BP를 새 격리 월드의 Pack Stack에 올려 시작·정상 종료했으나 Content Log 파일은 생성되지 않았다. 실제 클라이언트의 아이콘·이름·손 위치·회전·애니메이션은 `CLIENT_NOT_RUN`이며 사용자 확인 전 무기 승인이나 G1 완료를 의미하지 않는다.

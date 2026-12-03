@@ -1,0 +1,38 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gt_rpg_visual_test:prototype_sword",
+      "item": {
+        "gt_rpg_visual_test:prototype_sword": "query.is_owner_identifier_any('minecraft:player')"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/gt_rpg/visual_test/prototype_sword"
+      },
+      "geometry": {
+        "default": "geometry.gt_rpg_visual_test.prototype_sword"
+      },
+      "animations": {
+        "hold_first_person": "animation.gt_rpg_visual_test.prototype_sword.hold_first_person",
+        "hold_third_person": "animation.gt_rpg_visual_test.prototype_sword.hold_third_person",
+        "attack": "animation.tool_test_sword.attack"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "hold_first_person": "context.is_first_person == 1.0"
+          },
+          {
+            "hold_third_person": "context.is_first_person == 0.0"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.gt_rpg_visual_test.prototype_sword"
+      ]
+    }
+  }
+}

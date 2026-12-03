@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "gt_rpg_visual_test",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "gt_rpg_visual_test:prototype_sword": {
+      "textures": "textures/gt_rpg/visual_test/prototype_sword_icon"
+    }
+  }
+}

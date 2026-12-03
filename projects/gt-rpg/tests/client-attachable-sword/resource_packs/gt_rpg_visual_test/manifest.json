@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "GT RPG Sword Client Test v0.1.0 [RP]",
+    "description": "Standalone sword attachable, geometry, texture and hold poses.",
+    "uuid": "7b5e6b19-dc37-4bde-931a-246a6f85af79",
+    "pack_scope": "world",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "cc076846-1410-43df-bd35-a5a932c5fcbf",
+      "version": [
+      0,
+      1,
+      0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e4c8b993-6c07-4be1-9f38-c9475af0056e",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_with": {
+      "mctoolsmcp": [
+        "0.21.0"
+      ]
+    }
+  }
+}

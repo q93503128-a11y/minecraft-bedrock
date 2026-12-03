@@ -150,3 +150,15 @@
 ## 2026-11-29 개발 이관 준비 및 사용자 검수 정책
 - 기준 main 7ba1fc6965c7d21309a17dca699e1aa3ea4f7d91: GT RPG 문서 18개 조회 및 핵심 구조·최신 결정·미결/기술 게이트 교차 점검, 저장소 공용 규칙과 dev-playbook 최신 main 확인. 전 문장·개별 계수·외부 링크 독립 전수 검증은 아님. 핵심 신규 콘텐츠 기획 추가 불필요, 기존 수치 가안/엔진 검증/아트 제작은 남음.
 - Codex GitHub 기록·컴퓨터 유즈 금지·GUI 조작 사용자 요청·초기 사용자 직접 검수 정책을 PROJECT/DEVELOPMENT_PLAN/DECISIONS에 기록. 권장 첫 작업 M0-G0 환경 확인, 다음 G1 입력/무기 최소 실험. 기존 구현 승인 조건 유지. 코드/BP/RP/에셋/게임 실행 모두 없음, NOT_RUN. 사용자 착수 승인 대기.
+
+## 2026-12-03 M0-G1 독립 한손검 클라이언트 attachable 시험
+- 기준 main: `minecraft-bedrock` `e0c9b0f76c1ca9e8233b7a4e76344e2fa1c46b52`; `dev-playbook` `6c6f3e0fbb9e223fb2030248fa8db1c9c674a9e4`. 작업 전 저장소 규칙, GT RPG 문서 및 이전 Blockbench 통합 보고서를 확인했다.
+- 범위: 독립 `tests/client-attachable-sword/` 한 아이템 `gt_rpg_visual_test:prototype_sword`. 기존 G1 v0.2.0 BP/RP·UUID·소스, 다른 프로젝트, 사용자 월드는 수정하지 않았다. 원본 Blockbench 시험 모델과 이전 산출물도 보존했다.
+- `SOURCE_ONLY`: 테스트 소스와 편집 가능한 `prototype_sword.bbmodel`, 원본 PNG, BP/RP, geometry, animations, 검증/빌드 스크립트를 저장소에 기록했다. Blockbench Headless MCP 1.10.1의 실제 `bbmodel_info`, `bbmodel_edit`, geometry/animation export, contact-sheet 및 pose render를 사용했다. 외부 게임 에셋은 사용하지 않았다.
+- `STATIC_PASS`: Node 24.16.0 자체 검증 98/98, JSON 9개, 오류 0. item/atlas/현지화·PNG 알파·UV·bone binding·BP/RP UUID와 dependency·hold animation 참조·원래 attack keyframe 보존을 확인했다.
+- MCT 0.21.0 `main`: 오류 0, 권고 0, 경고 1 (`JSON Structure issue`, RP `textures/item_texture.json`). 공식 안정 문서의 예제는 `texture_data.<key>.textures` 문자열을 사용하므로 해당 형식을 유지하고 경고를 숨기지 않았다. MCT `addon` cooperative 검사: 오류/경고/권고 0. MCT `validateContent` MCP: BP/RP manifest 1개씩, item type 1개, JSON parse/manifest/UUID/dependency/internal processing/world errors 모두 0.
+- `PACKAGE_PASS`: MCT export 2회 SHA-256이 같음. 로컬 산출물 `D:\BedrockDevTools\gt-rpg-sword-client-test-2026-12-03\GT-RPG-Sword-Client-Test-0.1.0.mcaddon`, SHA-256 `2074E1819C37E7B3265A53D53F58B8F7F95BB7D029D36722A4ABC6B8DB55927A`. MCT 표준 검사 경고가 있어 `PASS_WITH_KNOWN_WARNING`으로 별도 기록했다.
+- `ENGINE_PASS` (BDS server-side BP 범위): 격리 BDS 1.26.66.1에서 새 테스트 월드 `ai-tool-qa-10_gt-rpg-sword-client` 사용, Pack Stack에 test BP UUID 확인, loopback `127.0.0.1:19132` 시작, `stop` 정상 종료/exit 0, `server.properties` 원본 byte-for-byte 복원. 스크립트 없음. BDS는 RP client attachable 렌더 검증기가 아니다.
+- Content Log 수집은 실패했다. BDS stdout은 disk logging enabled 및 C: AppData 경로를 보고했지만 해당 run에서 Content Log 파일을 만들지 않았다. D:에 `content-log-missing.txt`, stdout/stderr와 `ENGINE_INCOMPLETE_CONTENTLOG_MISSING` 결과를 기록했다. 콘솔 로그에 test BP 로딩 오류는 없었다. Nethernet signaling service 로그인과 game port가 아닌 보조 UDP `::/7551`도 관찰했으며, 게임 접속 주소는 loopback이었다. 포트포워딩·방화벽 변경은 하지 않았다.
+- `CLIENT_NOT_RUN`: 실제 Minecraft 클라이언트/모바일에서 아이콘, 이름, 1·3인칭 손 위치·크기·회전·공격 스윙은 미확인. render preview에는 player hand rig가 없으며 실제 게임 화면을 대체하지 않는다.
+- `USER_APPROVAL_PENDING`: 사용자가 새 Creative 임시 월드에서 시험할 때까지 정식 무기 승인, 전체 G1 PASS, G2 진입은 보류한다. 재현 명령과 체크리스트는 테스트 README 참조.

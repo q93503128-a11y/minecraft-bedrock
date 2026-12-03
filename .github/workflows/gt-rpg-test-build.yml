@@ -38,3 +38,7 @@ jobs:
       - name: Run project tests, validation, and package build
         working-directory: projects/gt-rpg
         run: npm run check
+
+      - name: Validate isolated client attachable sword pack
+        working-directory: projects/gt-rpg
+        run: node tests/client-attachable-sword/tools/validate.mjs

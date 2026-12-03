@@ -1,0 +1,170 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.tool_test_sword.attack": {
+      "animation_length": 0.7,
+      "bones": {
+        "hand_mount": {
+          "rotation": {
+            "0.0": {
+              "post": [
+                "0",
+                "0",
+                "0"
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.16": {
+              "post": [
+                "0",
+                "0",
+                "-28"
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3": [
+              "0",
+              "0",
+              "58"
+            ],
+            "0.48": {
+              "pre": [
+                "0",
+                "0",
+                "-10"
+              ],
+              "post": [
+                "0",
+                "0",
+                "-10"
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.7": [
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "position": {
+            "0.0": {
+              "post": [
+                "0",
+                "0",
+                "0"
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.16": {
+              "post": [
+                "0.6",
+                "0",
+                "-0.2"
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.3": [
+              "-0.8",
+              "0",
+              "0.3"
+            ],
+            "0.48": {
+              "pre": [
+                "-0.3",
+                "0",
+                "0"
+              ],
+              "post": [
+                "-0.3",
+                "0",
+                "0"
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.7": [
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "scale": {
+            "0.0": [
+              "1",
+              "1",
+              "1"
+            ],
+            "0.7": [
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "animation.gt_rpg_visual_test.prototype_sword.hold_first_person": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "hand_mount": {
+          "rotation": {
+            "0.0": [
+              "0",
+              "0",
+              "-12"
+            ],
+            "1.0": [
+              "0",
+              "0",
+              "-12"
+            ]
+          },
+          "position": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ],
+            "1.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "animation.gt_rpg_visual_test.prototype_sword.hold_third_person": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "hand_mount": {
+          "rotation": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ],
+            "1.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "position": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ],
+            "1.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

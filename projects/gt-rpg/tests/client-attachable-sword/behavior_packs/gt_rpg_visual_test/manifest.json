@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "GT RPG Sword Client Test v0.1.0 [BP]",
+    "description": "Standalone client attachable test item; no gameplay scripts.",
+    "uuid": "e4c8b993-6c07-4be1-9f38-c9475af0056e",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dd2c3405-cecc-4a9f-97ae-1b49df233560",
+      "version": [
+      0,
+      1,
+      0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7b5e6b19-dc37-4bde-931a-246a6f85af79",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "generated_with": {
+      "mctoolsmcp": [
+        "0.21.0"
+      ]
+    }
+  }
+}
