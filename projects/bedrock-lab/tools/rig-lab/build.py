@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, zipfile, io, struct, zlib
 ROOT=Path(__file__).resolve().parent
-VERSION=[0,1,0]
+VERSION=[0,1,1]
 NS='riglab'
 BP='9c846baa-6a48-4e8d-9246-c28c32374f28'
 RP='84e6e842-ad2e-44df-872a-81fb91388e62'
@@ -25,7 +25,7 @@ def archive(files):
    i=zipfile.ZipInfo(name,(2026,12,4,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;z.writestr(i,data)
  return out.getvalue()
 def manifest(name,uid,mod,typ):
- d={'format_version':2,'header':{'name':f'Rig Lab v0.1.0 [{name}]','description':'Developer calibration only','uuid':uid,'version':VERSION,'min_engine_version':[1,26,50]},'modules':[{'type':typ,'uuid':mod,'version':VERSION}]}
+ d={'format_version':2,'header':{'name':f'Rig Lab v0.1.1 [{name}]','description':'Developer calibration only','uuid':uid,'version':VERSION,'min_engine_version':[1,26,50]},'modules':[{'type':typ,'uuid':mod,'version':VERSION}]}
  if typ=='data':d['dependencies']=[{'uuid':RP,'version':VERSION}]
  return d
 def build():
@@ -50,16 +50,17 @@ def build():
    key=f'{group}_{i:02}';ident=f'{NS}:{key}';a=f'animation.riglab.{key}'
    b[f'items/{key}.json']=js({'format_version':'1.21.90','minecraft:item':{'description':{'identifier':ident,'menu_category':{'category':'equipment'}},'components':{'minecraft:display_name':{'value':f'Rig {group} {i:02}'},'minecraft:icon':{'textures':{'default':'riglab_probe'}},'minecraft:max_stack_size':1,'minecraft:hand_equipped':True}}})
    anim[a]={'loop':True,'bones':{'mount':{'position':pos},'probe':{'rotation':rot,'scale':scale}}}
-   p[f'attachables/{key}.json']=js({'format_version':'1.10.0','minecraft:attachable':{'description':{'identifier':ident,'materials':{'default':'entity_alphatest'},'textures':{'default':'textures/entity/probe'},'geometry':{'default':'geometry.riglab.probe'},'animations':{'fp':a,'tp':a},'scripts':{'animate':[{'fp':'context.is_first_person'},{'tp':'!context.is_first_person'}]},'render_controllers':['controller.render.item_default']}}})
+   p[f'attachables/{key}.json']=js({'format_version':'1.10.0','minecraft:attachable':{'description':{'identifier':ident,'materials':{'default':'entity_alphatest','enchanted':'entity_alphatest_glint'},'textures':{'default':'textures/entity/probe','enchanted':'textures/misc/enchanted_item_glint'},'geometry':{'default':'geometry.riglab.probe'},'animations':{'fp':a,'tp':a},'scripts':{'animate':[{'fp':'context.is_first_person'},{'tp':'!context.is_first_person'}]},'render_controllers':['controller.render.item_default']}}})
    commands.append(f'give @s {ident} 1');rows.append({'id':ident,'position':pos,'rotation':rot,'scale':scale})
   b[f'functions/rig/{group}.mcfunction']=('\n'.join(commands)+'\n').encode()
+ b['functions/rig/quick.mcfunction']=b'give @s riglab:offset_01 1\n'
  p['animations/probe.animation.json']=js({'format_version':'1.8.0','animations':anim})
  for f in (b,p):
   for k,v in f.items():
    assert v and not k.startswith('/')
    if k.endswith('.json'):json.loads(v)
  assert len(rows)==27 and len(anim)==27
- out=ROOT/'Rig-Lab-v0.1.0.mcaddon';out.write_bytes(archive({'BP.mcpack':archive(b),'RP.mcpack':archive(p)}))
+ out=ROOT/'Rig-Lab-v0.1.1.mcaddon';out.write_bytes(archive({'BP.mcpack':archive(b),'RP.mcpack':archive(p)}))
  (ROOT/'cases.json').write_bytes(js(rows));(ROOT/'probe.geo.json').write_bytes(js(geo));(ROOT/'probe.animation.json').write_bytes(p['animations/probe.animation.json']);(ROOT/'probe.png').write_bytes(p['textures/entity/probe.png'])
  with zipfile.ZipFile(out) as z:
   assert z.testzip() is None
