@@ -31,3 +31,6 @@
 - 사용자 부담을 줄이기 위해 추가 중간 팩/캡처 요구를 중단. REFERENCE_AND_CI.md에 공식 문서와 AnimatedItems 구조 비교 기록. 기존 ORACLE/시험 팩 미변경.
 - `.github/workflows/bedrock-lab-test-build.yml` 및 `headless-probe.sh` 추가. upstream 고정 97a8a80d3a37bf95c5e136d93d2c7da399fff753, Bun 1.3.8, Node 24. 단순 자체 큐브 생성/수정/애니메이션/Bedrock 내보내기/PNG 렌더를 별도 판정. 처음 커밋의 timeout shell 함수 호출 오류는 0e96b04457f8c1ede8e180cda5e80e04962dbb5b에서 수정.
 - 수정 커밋의 Actions run https://github.com/q93503128-a11y/minecraft-bedrock/actions/runs/47252965151 조회 시 in_progress, checkout 및 Bun 설치 성공 표시, probe 진행 중. 편집/export/렌더 PASS 아직 확인 못함. 실제 Bedrock CLIENT_NOT_RUN. 유료 GPU runner 미사용. 실행 완료 로그를 다음 작업의 근거로 사용.
+
+- 위 run 47252965151 완료 success. job 144773083644 실제 로그 확인: bbmodel_create/edit, add_group/add_cube/add_animation/set_keyframe, bbmodel_validate (errors 0, warnings 0, skipped gates 존재), geometry/animation export와 구조 assertion 통과, HEADLESS_EDIT_EXPORT_PASS. 렌더는 vkCreateInstance no drivers / VK_ERROR_INCOMPATIBLE_DRIVER / Dawn did not return a GPU adapter로 실패. CI success는 렌더 PASS가 아니다.
+- 133d77d41324f177079ef44142926f72adba5798에서 일반 runner Mesa 소프트웨어 Vulkan 시험 추가. run 47253128149 조회 시 진행 중. GPU 렌더 및 실제 게임 장착 아직 미검증. 추가 사용자 작업 요청하지 않음.
