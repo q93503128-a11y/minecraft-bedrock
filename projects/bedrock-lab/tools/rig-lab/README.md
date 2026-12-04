@@ -19,3 +19,6 @@ CPU 렌더러는 정적 큐브/본 계층/피벗과 숫자 변환을 지원한�
 - https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/animations/bow.animation.json
 
 바닐라 활/석궁의 1·3인칭 변환 분리와 Wiki의 binding Y 오프셋 설명을 참고했다. 모델/텍스처/코드 복사 없음. 실제 장착 자세의 수치 전용은 하지 않았다.
+
+## 단일 화면 투영 보정 시험판
+기존 EXP-002 v0.1.1 빌드 파일을 입력으로 사용한다. `python calibrate.py <path-to-Bedrock-Lab-ORACLE-v0.1.1.mcaddon> --out pose-preview`. numpy 및 Pillow 필요. 독립 BP/RP (namespace rigpose), 아이템 `/give @s rigpose:preview`. 다른 실험 팩은 비활성화한 상태에서 테스트. 애니메이션 없이 기존 자체 모델의 정적 형상을 변환한다. 화면 위치는 단일 기준 캡처의 선형 근사에 불과하며 실제 투영/손 정렬/3인칭은 확인되지 않았다. 기존 ORACLE 소스는 변경하지 않는다.
