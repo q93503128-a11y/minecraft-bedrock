@@ -11,6 +11,7 @@
 | Wildbound Remake | [projects/wildbound/](projects/wildbound/) | 기존 문서 보존 / 실행 소스 미이관 |
 | RPG Survival | [projects/rpg-survival/](projects/rpg-survival/) | 기존 문서 보존 / 실행 소스 미이관 |
 | **GT RPG** | [projects/gt-rpg/](projects/gt-rpg/) | **기획 정본 + M0-G0 개발 기반 / 엔진 검증 미실시** |
+| Bedrock Lab (베드락 실험실) | [projects/bedrock-lab/](projects/bedrock-lab/) | 신규 실험 등록 기반 / 미구현 |
 | Augmentation Survival | [projects/augmentation-survival/](projects/augmentation-survival/) | 초기 애드온 / 부분 BDS 검증 20종, 미이식 129종 |
 
 폐기 프로젝트 Lucky Block은 2026-11-05 사용자 지시에 따라 현재 main에서 소스·패키지·문서·전용 CI를 제거했다. Git 커밋 기록은 강제 삭제하지 않는다.

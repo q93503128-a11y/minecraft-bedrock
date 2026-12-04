@@ -10,6 +10,7 @@
 | [rpg-survival](rpg-survival/) | 기존 문서 보존 / 소스 미이관 | [PROJECT.md](rpg-survival/PROJECT.md) |
 | **[gt-rpg](gt-rpg/)** | **2026-11-29 M0-G1 입력·무기 프로토타입 / 사용자 엔진 검수 대기** | [PROJECT.md](gt-rpg/PROJECT.md) · [docs/M0-G1.md](gt-rpg/docs/M0-G1.md) · [STATUS.md](gt-rpg/STATUS.md) |
 | [status-window-lab](status-window-lab/) | 독립 UI 실험 / 초기 구현 | [PROJECT.md](status-window-lab/PROJECT.md) · [STATUS.md](status-window-lab/STATUS.md) |
+| [bedrock-lab](bedrock-lab/) | 신규 실험 등록 기반 / 미구현 | [PROJECT.md](bedrock-lab/PROJECT.md) · [STATUS.md](bedrock-lab/STATUS.md) · [실험 목록](bedrock-lab/experiments/README.md) |
 | [augmentation-survival](augmentation-survival/) | 초기 애드온 / 부분 BDS 검증 20종, 미이식 129종 | [PROJECT.md](augmentation-survival/PROJECT.md) · [STATUS.md](augmentation-survival/STATUS.md) |
 
 새 프로젝트 등록 시 `PROJECT.md`와 `STATUS.md`를 먼저 마련하고 구현 시 실제 BP/RP/원본/테스트를 같은 경로에 둔다. 모든 프로젝트 상태는 실제 최신 저장소와 런타임 검증을 기준으로 기록한다.
