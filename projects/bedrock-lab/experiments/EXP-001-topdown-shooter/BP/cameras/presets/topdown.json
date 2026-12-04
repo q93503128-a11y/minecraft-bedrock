@@ -1,12 +1,14 @@
 {
-  "format_version": "1.21.90",
+  "format_version": "1.26.50",
   "minecraft:camera_preset": {
     "identifier": "lab_td:topdown",
     "inherit_from": "minecraft:fixed_boom",
     "radius": 13,
-    "starting_rot_x": 60,
-    "starting_rot_y": 0,
     "control_scheme": "camera_relative",
-    "listener": "player"
+    "listener": "player",
+    "starting_rot": [
+      60,
+      0
+    ]
   }
 }

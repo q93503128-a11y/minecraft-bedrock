@@ -1,18 +1,18 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Bedrock Lab Topdown v0.1.0 [BP]",
+    "name": "Bedrock Lab Topdown v0.1.1 [BP]",
     "description": "Independent topdown test",
     "uuid": "52caa632-41d8-4861-8279-70348dd1d563",
     "version": [
       0,
       1,
-      0
+      1
     ],
     "min_engine_version": [
       1,
-      21,
-      90
+      26,
+      50
     ]
   },
   "modules": [
@@ -22,7 +22,7 @@
       "version": [
         0,
         1,
-        0
+        1
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         0,
         1,
-        0
+        1
       ],
       "entry": "scripts/main.js"
     }
@@ -43,7 +43,7 @@
       "version": [
         0,
         1,
-        0
+        1
       ]
     },
     {

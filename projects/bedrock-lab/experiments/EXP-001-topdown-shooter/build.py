@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 import json, zipfile, io, shutil, tempfile, sys
 ROOT=Path(__file__).resolve().parent
-OUT=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'build'/'Bedrock-Lab-Topdown-v0.1.0.mcaddon'
+OUT=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'build'/'Bedrock-Lab-Topdown-v0.1.1.mcaddon'
 
 def art(root):
     def save(rel,kind,pressed=False):
@@ -28,6 +28,16 @@ def art(root):
         if kind not in ('frame','knob'):save('textures/ui/'+name+'_pressed.png',kind,True)
     for name in ['jump','jump_pressed','jump_dpad','jump_dpad_pressed','sneak','sneak_pressed','sneak_dpad','sneak_dpad_pressed']:save('textures/gui/controls/'+name+'.png','hidden')
     for name in ['pistol','burst','scatter']:save('textures/items/'+name+'.png',name)
+
+def validate_camera():
+    d=json.loads((ROOT/'BP/cameras/presets/topdown.json').read_text(encoding='utf-8'))
+    c=d['minecraft:camera_preset']
+    assert d['format_version']=='1.26.50'
+    assert set(c)=={'identifier','inherit_from','radius','control_scheme','listener','starting_rot'}
+    assert c['starting_rot']==[60,0] and c['inherit_from']=='minecraft:fixed_boom'
+    assert c['control_scheme']=='camera_relative'
+
+validate_camera()
 
 def pack(folder):
     buf=io.BytesIO()
