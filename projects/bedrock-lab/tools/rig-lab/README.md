@@ -22,3 +22,6 @@ CPU 렌더러는 정적 큐브/본 계층/피벗과 숫자 변환을 지원한�
 
 ## 단일 화면 투영 보정 시험판
 기존 EXP-002 v0.1.1 빌드 파일을 입력으로 사용한다. `python calibrate.py <path-to-Bedrock-Lab-ORACLE-v0.1.1.mcaddon> --out pose-preview`. numpy 및 Pillow 필요. 독립 BP/RP (namespace rigpose), 아이템 `/give @s rigpose:preview`. 다른 실험 팩은 비활성화한 상태에서 테스트. 애니메이션 없이 기존 자체 모델의 정적 형상을 변환한다. 화면 위치는 단일 기준 캡처의 선형 근사에 불과하며 실제 투영/손 정렬/3인칭은 확인되지 않았다. 기존 ORACLE 소스는 변경하지 않는다.
+
+## 팔 표시 분리 시험
+`python arm_probe.py Rig-Pose-Preview-v0.1.0.mcaddon player.render_controllers.json Rig-Pose-Preview-v0.1.1.mcaddon`. 두 번째 인수는 [Mojang 공식 예제](https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/render_controllers/player.render_controllers.json) JSON (검토한 blob 678601a76610e1935c3da5fb1c63e4806daf7bd5). 모델을 변경하지 않고 대상 아이템의 오른팔/소매 가시성만 추가 허용. 기존 팩 교체 후 동일 아이템 ID로 확인. 다른 플레이어 렌더링 팩과 중복 활성화 금지. 실제 팔 위치와 표시 검증은 별도.

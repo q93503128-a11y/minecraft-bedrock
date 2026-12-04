@@ -20,3 +20,9 @@
 ## Rig Pose Preview v0.1.0 — 단일 후보
 - 기준 01 관측 행렬로 화면상 목표 기준점 [1090,550] (1536x709)과 크기 .65를 정하고, 최소 노름 이동 [11.7873223,9.64087585,3.764302] 및 Z축 180도에 해당하는 부호 변환 [-1,-1,1]을 기존 자체 큐브 모델에 직접 적용. 모든 모델 면의 UV가 동일한 현재 자료만 지원. 정적 모델 두 본과 원점 피벗을 가정. 화면 목표값은 설계 선택이며 깊이/실제 엔진 투영/손 결합은 미확정.
 - 독립 1아이템 장착 시험 팩, 기존 ORACLE 변경 없음. CPU 와이어프레임 생성 및 확인. JSON/ZIP CRC 통과. 패키지 SHA256 3f582565f9e362c898a77f2caacb74e91225e0c3724608dff9b13cedbf70fc4b. `calibrate.py` 로컬 Git blob과 일치. 실제 클라이언트/BDS NOT_RUN. 실시간 편집기 미구현. 다음 사용자 단일 캡처로 투영 예측 비교.
+
+## v0.1.0 실제 모바일 결과 / v0.1.1 팔 가시성 분리 시험
+- 사용자 1536×709 캡처: 모델 대략 x=797~1104, y=365~570, 화면 내 우하 영역에 보임. 손/팔 미표시. 정확한 3D 위치/장착 합격은 아님.
+- Mojang/bedrock-samples resource_pack/render_controllers/player.render_controllers.json blob 678601a76610e1935c3da5fb1c63e4806daf7bd5: 기본 first_person rightArm/rightSleeve 가시성은 빈손 또는 filled_map 조건. 미표시를 설명하는 직접 근거. 실제 손 자세는 별개.
+- v0.1.1: 모델/텍스처 및 아이템 그대로 유지, 대상 rigpose:preview를 들 때만 오른팔/소매 가시성 허용하는 first_person 컨트롤러 추가. 다른 모드의 player 렌더 컨트롤러와 충돌 가능, 독립 테스트 월드 전용. 원본 바닐라 전체 RP를 저장소에 넣지 않음. 공식 조건을 변경하는 생성기 저장.
+- JSON/ZIP/버전/모델 바이트 동일 검사 PASS. SHA256 de02253d03bcfe21562ed09ff4815291bd94bf639c625012e121838be6432149. CLIENT_NOT_RUN. ORACLE 미변경.
