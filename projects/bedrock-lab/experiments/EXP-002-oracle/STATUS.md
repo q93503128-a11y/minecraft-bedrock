@@ -14,3 +14,9 @@ v0.1.0 초기 패키지 복구 및 검사. 패키지 SHA256 5a175120f50b021c1d25
 - 이 환경에서는 모델/애니메이션 편집, 내보내기, 화면 보정은 실행하지 못했다. 모델 파일을 변경하지 않았다.
 - `revision.py`의 1인칭 포즈는 실제 클라이언트에서 보정되지 않은 후보값이며, `build.py`가 RP 모델·애니메이션을 생성한다. 따라서 Blockbench에서 수정하더라도 재현 빌드에 반영되도록 정본 생성기와 맞춰야 한다.
 - 재개: WebGL을 지원하는 편집 환경에서 생성된 Bedrock 모델과 애니메이션을 불러와 1인칭/3인칭 포즈를 각각 보정하고, 실제 Bedrock 화면으로 확인한다. 엔진 검증은 계속 NOT_RUN.
+
+## Headless MCP 환경 시험 — 2026-12-04
+- upstream: https://github.com/jasonjgardner/blockbench-mcp-plugin/blob/main/headless/README.md. 별도 stdio 서버로 .bbmodel 편집/검사/Bedrock 내보내기 가능(문서 기준); 렌더러는 Node >=23.6, npm, WebGPU GPU 필요.
+- Chat 코드 실행 환경(x86_64, Node 22.16.0, npm 10.9.2)에서 git ls-remote가 GitHub DNS 해석 실패. npx 실행도 exit 128; 의존성 설치 및 MCP 연결 실패. 모델 편집/내보내기/렌더링 NOT_RUN.
+- 별도 Chromium 144 로컬 WebGL2 테스트: SwiftShader 초기화 중 EGL_NOT_INITIALIZED, Xvfb 추가 시 12초 제한 내 결과 없음. WebGL 성공 확인 못함. Work 브라우저와는 별도 환경이다.
+- 결과: HEADLESS_INSTALL_BLOCKED. 원본/빌드/게임 코드 변경 없음. 인터넷과 호환 런타임이 있는 환경에서 독립 시험 후 실제 게임 장착 검증 필요.
