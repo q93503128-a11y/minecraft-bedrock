@@ -1,0 +1,24 @@
+name: Bedrock Lab headless model probe
+on:
+  push:
+    paths:
+      - 'projects/bedrock-lab/tools/rig-lab/headless-probe.sh'
+      - '.github/workflows/bedrock-lab-test-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Install pinned Bun
+        run: npm install --global bun@1.3.8
+      - name: Probe headless model tools
+        run: bash projects/bedrock-lab/tools/rig-lab/headless-probe.sh
