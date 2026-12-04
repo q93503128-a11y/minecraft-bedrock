@@ -1,0 +1,15 @@
+{
+  "resource_pack_name": "lab_td",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "lab_td_pistol": {
+      "textures": "textures/items/pistol"
+    },
+    "lab_td_burst": {
+      "textures": "textures/items/burst"
+    },
+    "lab_td_scatter": {
+      "textures": "textures/items/scatter"
+    }
+  }
+}

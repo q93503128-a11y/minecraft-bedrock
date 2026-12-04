@@ -4,7 +4,7 @@
 
 | ID | 이름 | 상태 | 경로 |
 | --- | --- | --- | --- |
-| — | 아직 등록된 실험 없음 | 미정 | — |
+| EXP-001 | Topdown Shooter v0.1.0 | 초기 소스 / 게임 검증 대기 | [EXP-001-topdown-shooter](EXP-001-topdown-shooter/) |
 
 ## 아이디어 후보 (미확정)
 

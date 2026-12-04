@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "lab_td:burst",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "연사총"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "lab_td_burst"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:interact_button": "발사",
+      "lab_td:fire": {}
+    }
+  }
+}

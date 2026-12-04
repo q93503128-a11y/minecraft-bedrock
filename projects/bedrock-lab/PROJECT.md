@@ -4,7 +4,7 @@
 - 생성: 2026-12-04
 - 목적: Minecraft Bedrock에서 신기한 능력, 물리, 시간·공간 기믹, 전투·이동, 시각·청각 연출, UI 등 작은 기능을 독립적으로 실험한다.
 - 작업 방식: ChatGPT 채팅에서 기획·코드·재현 가능한 패키지를 만들고, 사용자가 실제 게임에서 확인할 수 있게 한다. 필요한 경우에만 별도 개발 도구를 사용한다.
-- 현재 상태: 프로젝트 등록만 완료. 구현된 실험, 실행 가능한 팩, 빌드 결과 없음.
+- 현재 상태: EXP-001 Topdown Shooter 초기 소스 및 시험용 패키지 제작. 실제 게임 검증 대기.
 
 ## 범위와 운영
 
@@ -23,7 +23,7 @@ projects/bedrock-lab/
   STATUS.md
   experiments/
     README.md
-    EXP-001-<slug>/    # 첫 실험 확정 후 생성
+    EXP-001-topdown-shooter/
       PROJECT.md
       STATUS.md
       BP/              # 필요한 경우
