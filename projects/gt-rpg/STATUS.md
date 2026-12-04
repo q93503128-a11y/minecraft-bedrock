@@ -162,3 +162,15 @@
 - Content Log 수집은 실패했다. BDS stdout은 disk logging enabled 및 C: AppData 경로를 보고했지만 해당 run에서 Content Log 파일을 만들지 않았다. D:에 `content-log-missing.txt`, stdout/stderr와 `ENGINE_INCOMPLETE_CONTENTLOG_MISSING` 결과를 기록했다. 콘솔 로그에 test BP 로딩 오류는 없었다. Nethernet signaling service 로그인과 game port가 아닌 보조 UDP `::/7551`도 관찰했으며, 게임 접속 주소는 loopback이었다. 포트포워딩·방화벽 변경은 하지 않았다.
 - `CLIENT_NOT_RUN`: 실제 Minecraft 클라이언트/모바일에서 아이콘, 이름, 1·3인칭 손 위치·크기·회전·공격 스윙은 미확인. render preview에는 player hand rig가 없으며 실제 게임 화면을 대체하지 않는다.
 - `USER_APPROVAL_PENDING`: 사용자가 새 Creative 임시 월드에서 시험할 때까지 정식 무기 승인, 전체 G1 PASS, G2 진입은 보류한다. 재현 명령과 체크리스트는 테스트 README 참조.
+
+## 2026-12-04 Headless Display Sensei 기반 독립 검 시험 0.1.1
+- 범위는 `tests/client-attachable-sword/`의 테스트 전용 한손검이다. 기존 G1 BP/RP·UUID·정식 무기 구현과 원본 모델은 수정하지 않았다. Display Sensei GUI/Output은 조작하지 않았으며 소스의 sword/tool preset과 좌표·pivot 변환을 분석해 재사용했다. 모델 편집, 검증, 렌더, Bedrock geometry/animation export는 Blockbench Headless MCP 1.10.1 고정 커밋 `97a8a80d3a37bf95c5e136d93d2c7da399fff753`로 수행했다.
+- `SOURCE_ONLY`: 편집 가능한 시험용 `.bbmodel`, BP/RP, attachable, geometry, animations, 텍스처, 아이콘, 빌드/검사 스크립트를 독립 시험 디렉터리에 기록했다. 손 슬롯은 geometry bone의 `q.item_slot_to_bone_name(context.item_slot)`로 바인딩하고 `context.is_first_person`으로 1·3인칭 hold pose를 선택한다.
+- `STATIC_PASS`: Node 24.16.0 검사 103개 통과. Headless geometry 및 animation 검사 각각 오류 0/경고 0. 아이콘 PNG는 16×16 RGBA, 비투명 픽셀 51개이며 atlas 참조와 이름 현지화 파일을 확인했다.
+- `PACKAGE_PASS`: MCT 0.21.0으로 빌드했고, 반복 export 및 최신 origin/main 기반 별도 worktree 재빌드가 SHA-256 `A93A6E72B20EAE723B5C0D9BA5729159DAF3C913E61C67338F1BB19D64A01221`로 일치했다. staged JSON/언어 파일 줄바꿈 및 ZIP timestamp를 정규화한다. MCT `addon`은 오류/경고 0, MCT `main`과 MCP `validateContent`는 JSON192 구조 경고 1건을 보고한다. Mojang 샘플 및 Microsoft 예시의 단일 string atlas 형식과 MCT array 스키마가 달라 경고를 숨기지 않고 보류 항목으로 기록했다.
+- 산출물: `D:\BedrockDevTools\gt-rpg-sword-display-sensei-2026-12-04\reproducible-build\GT-RPG-Sword-Client-Test-0.1.1.mcaddon`. 상세 증거/재현 명령: D:의 `reports\headless-display-sensei-sword-2026-12-04.md`.
+- `ENGINE_PASS`는 이번 0.1.1에서 확인하지 않았다. 이전 0.1.0 BDS 시험은 서버 시작/종료와 BP 로딩은 확인했으나 Content Log 파일 수집이 실패해 불완전 기록이며 클라이언트 attachable 검증이 아니다. 0.1.1 BDS 재실행은 하지 않았다.
+- 커스텀 공격 clip은 보존·export했지만 근접 공격을 안정적으로 감지하는 공식 attachable trigger를 확인하지 못해 자동 재생하지 않는다. `minecraft:swing_duration`은 시각적 swing 길이만 변경한다. 월드 드롭 변환 및 실제 플레이어 손 위치는 클라이언트 시험 대상이다.
+- AI는 여러 방향과 공격 시점의 **모델 단독** 렌더를 직접 검수했다. 손 rig가 없어 실제 grip, 1인칭 화면 크기, 3인칭 clipping은 미확인이다.
+- `CLIENT_NOT_RUN`: PC/모바일 Minecraft에서 아이콘·이름·드롭·손 장착·이동/점프/달리기·기본 팔 swing 확인이 남아 있다.
+- `USER_APPROVAL_PENDING`: 사용자가 새 임시 Creative 월드(cheats ON, experiments OFF)에서 시험하고 승인하기 전에는 정식 GT RPG 무기로 판정하지 않는다. GitHub main 기록 커밋 `bbecc365230ccd171e5351d1b80b052e479cc310`, Actions `GT RPG validation` run #7은 성공했다.
