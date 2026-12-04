@@ -19,3 +19,5 @@
 - 2026-12-04: EXP-002 VX-9 ORACLE v0.1.0 독립 SF 저격총 실험 제작. JSON/JS 구문/ZIP 검사 통과, 실제 게임 NOT_RUN. [상태](experiments/EXP-002-oracle/STATUS.md).
 
 - 2026-12-04: EXP-002 VX-9 ORACLE v0.1.0 게임용 SF 장비 초기 BP/RP 패키지 제작. 중단 후 원본 복구, JSON 파싱/JS 구문/ZIP CRC 및 패키지 내부 34개 파일 원본 일치 확인. 실제 장착·HUD·입력·음향·엔진 검증 대기. [상태](experiments/EXP-002-oracle/STATUS.md).
+
+- EXP-002 v0.1.0 사용자 화면/로그 확인, 확대/조작/외형 불만. v0.1.1 수정 빌드 및 모의 테스트 완료, 클라이언트 재검증 대기.

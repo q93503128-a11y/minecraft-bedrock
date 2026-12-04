@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, math, zipfile, io, subprocess, wave, struct, tempfile, random
 from PIL import Image,ImageDraw,ImageFont
-R=Path(__file__).resolve().parent; B=R/'BP'; P=R/'RP'; V=[0,1,0]; NS='lab_oracle'; ID=NS+':vx9'; OUT=R.parent/'Bedrock-Lab-ORACLE-v0.1.0.mcaddon'
+R=Path(__file__).resolve().parent; B=R/'BP'; P=R/'RP'; V=[0,1,0]; NS='lab_oracle'; ID=NS+':vx9'; OUT=R.parent/'Bedrock-Lab-ORACLE-v0.1.1.mcaddon'
 def write(p,x):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n' if not isinstance(x,str) else x,encoding='utf8')
 def save(p,im):
@@ -88,7 +88,8 @@ for name,dur in [('optic',.23),('charge',1.12),('shot',.5),('cool',.32)]:
   w=Path(t)/'sound.wav';rate=24000;rng=random.Random(9);data=[]
   for n in range(int(rate*dur)):
    t0=n/rate;u=t0/dur;env=min(1,u*30)*(1-u)**(.5 if name=='charge' else 2)
-   if name=='charge':v=.28*math.sin(2*math.pi*(180*t0+340*t0*t0))+.14*math.sin(2*math.pi*(420*t0+600*t0*t0))
+   if name=='charge':
+    pulse=.52+.48*math.sin(2*math.pi*(5*t0+8*t0*t0))**2;env=min(1,u*10)*(.25+.75*u)*min(1,(1-u)*40);v=pulse*(.27*math.sin(2*math.pi*(95*t0+270*t0*t0))+.15*math.sin(2*math.pi*(380*t0+440*t0*t0)))+.08*math.sin(2*math.pi*52*t0)
    elif name=='shot':v=.52*math.sin(2*math.pi*(125*t0+17*(1-math.exp(-t0*25))))+.28*(rng.random()*2-1)*math.exp(-t0*9)
    else:v=.34*math.sin(2*math.pi*((650 if name=='optic' else 380)*t0-220*t0*t0))+.13*math.sin(2*math.pi*910*t0)
    data.append(int(max(-1,min(1,v*env))*32767))
@@ -99,6 +100,7 @@ write(P/'sounds/sound_definitions.json',{'format_version':'1.14.0','sound_defini
 for name,color,size,life in [('beam',[.28,1,.4,1],.095,.12),('spark',[.65,1,.72,1],.18,.25)]:
  write(P/f'particles/{name}.json',{'format_version':'1.10.0','particle_effect':{'description':{'identifier':NS+':'+name,'basic_render_parameters':{'material':'particles_alpha','texture':'textures/particle/oracle_dot'}},'components':{'minecraft:emitter_rate_instant':{'num_particles':1},'minecraft:emitter_lifetime_once':{'active_time':.05},'minecraft:particle_lifetime_expression':{'max_lifetime':life},'minecraft:particle_appearance_billboard':{'size':[size,size],'facing_camera_mode':'lookat_xyz','uv':{'texture_width':16,'texture_height':16,'uv':[0,0],'uv_size':[16,16]}},'minecraft:particle_appearance_tinting':{'color':color}}}})
 i=Image.new('RGBA',(16,16));d=ImageDraw.Draw(i);d.ellipse((1,1,14,14),fill=(130,255,160,95));d.ellipse((4,4,11,11),fill=(255,255,255,255));save(P/'textures/particle/oracle_dot.png',i)
+import revision
 for root in (B,P):
  for f in root.rglob('*.json'):json.loads(f.read_text(encoding='utf8'))
 subprocess.run(['node','--input-type=module','--check'],input=(B/'scripts/main.js').read_bytes(),check=True)

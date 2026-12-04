@@ -8,7 +8,7 @@
 
 | EXP-002 | VX-9 ORACLE v0.1.0 | 초기 소스 / 실기기 검수 대기 | [EXP-002-oracle](EXP-002-oracle/) |
 
-| EXP-002 | VX-9 ORACLE v0.1.0 | 초기 패키지 / 게임 검증 대기 | [EXP-002-oracle](EXP-002-oracle/) |
+| EXP-002 | VX-9 ORACLE v0.1.1 | 실기기 피드백 반영 / 수정본 재검증 대기 | [EXP-002-oracle](EXP-002-oracle/) |
 
 ## 아이디어 후보 (미확정)
 
