@@ -33,7 +33,7 @@ assert 'animation.probe.turn' in a
 print('HEADLESS_EDIT_EXPORT_PASS')
 PY
 # Test rendering separately; a render failure must not erase edit/export evidence.
-if timeout 240s call bbmodel_render '{"file":"probe.bbmodel","view":"three-quarter","width":256,"height":256,"output":"probe.png"}' && python3 - "$ROOT/probe.png" <<'PY'
+if timeout 240s bun run headless/call.ts --root "$ROOT" bbmodel_render '{"file":"probe.bbmodel","view":"three-quarter","width":256,"height":256,"output":"probe.png"}' && python3 - "$ROOT/probe.png" <<'PY'
 import sys,struct
 from pathlib import Path
 b=Path(sys.argv[1]).read_bytes()
