@@ -17,3 +17,5 @@
 - 2026-12-04: 사용자 제공 화면에서 v0.1.1 탑다운 시점 및 버튼 외형 적용 확인. 조작감 불편으로 탑다운 기능 폐기 결정. 기존 소스 보존, 다른 프로젝트에 통합하지 않음. 차기 SF 저격총 실험은 구상 단계.
 
 - 2026-12-04: EXP-002 VX-9 ORACLE v0.1.0 독립 SF 저격총 실험 제작. JSON/JS 구문/ZIP 검사 통과, 실제 게임 NOT_RUN. [상태](experiments/EXP-002-oracle/STATUS.md).
+
+- 2026-12-04: EXP-002 VX-9 ORACLE v0.1.0 게임용 SF 장비 초기 BP/RP 패키지 제작. 중단 후 원본 복구, JSON 파싱/JS 구문/ZIP CRC 및 패키지 내부 34개 파일 원본 일치 확인. 실제 장착·HUD·입력·음향·엔진 검증 대기. [상태](experiments/EXP-002-oracle/STATUS.md).
