@@ -26,3 +26,8 @@
 - Mojang/bedrock-samples resource_pack/render_controllers/player.render_controllers.json blob 678601a76610e1935c3da5fb1c63e4806daf7bd5: 기본 first_person rightArm/rightSleeve 가시성은 빈손 또는 filled_map 조건. 미표시를 설명하는 직접 근거. 실제 손 자세는 별개.
 - v0.1.1: 모델/텍스처 및 아이템 그대로 유지, 대상 rigpose:preview를 들 때만 오른팔/소매 가시성 허용하는 first_person 컨트롤러 추가. 다른 모드의 player 렌더 컨트롤러와 충돌 가능, 독립 테스트 월드 전용. 원본 바닐라 전체 RP를 저장소에 넣지 않음. 공식 조건을 변경하는 생성기 저장.
 - JSON/ZIP/버전/모델 바이트 동일 검사 PASS. SHA256 de02253d03bcfe21562ed09ff4815291bd94bf639c625012e121838be6432149. CLIENT_NOT_RUN. ORACLE 미변경.
+
+## 수동 반복 검수 중단 / CI 시험 — 2026-12-04
+- 사용자 부담을 줄이기 위해 추가 중간 팩/캡처 요구를 중단. REFERENCE_AND_CI.md에 공식 문서와 AnimatedItems 구조 비교 기록. 기존 ORACLE/시험 팩 미변경.
+- `.github/workflows/bedrock-lab-test-build.yml` 및 `headless-probe.sh` 추가. upstream 고정 97a8a80d3a37bf95c5e136d93d2c7da399fff753, Bun 1.3.8, Node 24. 단순 자체 큐브 생성/수정/애니메이션/Bedrock 내보내기/PNG 렌더를 별도 판정. 처음 커밋의 timeout shell 함수 호출 오류는 0e96b04457f8c1ede8e180cda5e80e04962dbb5b에서 수정.
+- 수정 커밋의 Actions run https://github.com/q93503128-a11y/minecraft-bedrock/actions/runs/47252965151 조회 시 in_progress, checkout 및 Bun 설치 성공 표시, probe 진행 중. 편집/export/렌더 PASS 아직 확인 못함. 실제 Bedrock CLIENT_NOT_RUN. 유료 GPU runner 미사용. 실행 완료 로그를 다음 작업의 근거로 사용.
