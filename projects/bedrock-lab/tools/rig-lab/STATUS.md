@@ -34,3 +34,8 @@
 
 - 위 run 47252965151 완료 success. job 144773083644 실제 로그 확인: bbmodel_create/edit, add_group/add_cube/add_animation/set_keyframe, bbmodel_validate (errors 0, warnings 0, skipped gates 존재), geometry/animation export와 구조 assertion 통과, HEADLESS_EDIT_EXPORT_PASS. 렌더는 vkCreateInstance no drivers / VK_ERROR_INCOMPATIBLE_DRIVER / Dawn did not return a GPU adapter로 실패. CI success는 렌더 PASS가 아니다.
 - 133d77d41324f177079ef44142926f72adba5798에서 일반 runner Mesa 소프트웨어 Vulkan 시험 추가. run 47253128149 조회 시 진행 중. GPU 렌더 및 실제 게임 장착 아직 미검증. 추가 사용자 작업 요청하지 않음.
+
+## 2026-12-04 — Mesa 렌더 성공 및 모델 파이프라인
+- run 47253128149 job 144773639707 완료 로그에서 HEADLESS_EDIT_EXPORT_PASS와 HEADLESS_RENDER_PASS 확인. Mesa CPU Vulkan 환경에서 256×256 큐브 PNG 생성 및 헤더/크기 검사 성공, 렌더 시간 2939ms. 이미지 자체는 기존 run에서 보존하지 않아 시각 검수 미실시.
+- d0a47aad95fd237e020c54787e9d8b709c7ad2c9: oracle_bridge.py/oracle-render.sh와 CI 산출물 보존 추가. 기존 ORACLE 생성기를 임시 복사해 빌드하고 자체 모델의 2본/35큐브/3 정적 애니메이션을 MCP 작업으로 변환; 바인딩은 .bbmodel 그룹 필드로 보존, Bedrock export 수치/UV 일치 검사(visible bounds 제외), 4방향 PNG 내용/크기 검사. 7일 artifact 보존. 기존 실제 게임용 소스/팩 변경 없음.
+- run https://github.com/q93503128-a11y/minecraft-bedrock/actions/runs/47264526412 조회 시 Mesa 및 단순 probe 단계 통과, 실제 모델 roundtrip/render 진행 중. 최종 결과 및 이미지 시각 검수는 아직 미확정. 게임 내 손/카메라 동작은 별도 CLIENT_NOT_RUN.
