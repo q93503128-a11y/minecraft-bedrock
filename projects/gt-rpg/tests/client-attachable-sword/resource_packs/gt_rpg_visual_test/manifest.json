@@ -1,14 +1,14 @@
 {
   "format_version": 2,
   "header": {
-    "name": "GT RPG Sword Client Test v0.1.0 [RP]",
+    "name": "GT RPG Sword Client Test v0.1.1 [RP]",
     "description": "Standalone sword attachable, geometry, texture and hold poses.",
     "uuid": "7b5e6b19-dc37-4bde-931a-246a6f85af79",
     "pack_scope": "world",
     "version": [
       0,
       1,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -23,7 +23,7 @@
       "version": [
       0,
       1,
-      0
+      1
       ]
     }
   ],
@@ -33,7 +33,7 @@
       "version": [
         0,
         1,
-        0
+        1
       ]
     }
   ],

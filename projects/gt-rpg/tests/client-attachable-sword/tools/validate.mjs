@@ -10,7 +10,7 @@ const errors = [];
 const passed = [];
 const itemId = "gt_rpg_visual_test:prototype_sword";
 const animationFile = path.join(rpRoot, "animations", "prototype_sword.animation.json");
-const modelFile = path.join(root, "assets", "prototype_sword.bbmodel");
+const modelFile = path.join(root, "assets", "prototype_sword_display_sensei.bbmodel");
 const originalModelFile = path.join(root, "assets", "tool_test_sword-original.bbmodel");
 
 function check(condition, message) {
@@ -162,18 +162,18 @@ const itemTexture = await json(path.join(rpRoot, "textures", "item_texture.json"
 
 check(bpManifest?.format_version === 2 && rpManifest?.format_version === 2, "BP/RP use manifest format 2");
 check(rpManifest?.header?.pack_scope === "world", "RP is scoped to worlds, not global packs");
-check(bpManifest?.header?.name === "GT RPG Sword Client Test v0.1.0 [BP]", "BP display name includes v0.1.0");
-check(rpManifest?.header?.name === "GT RPG Sword Client Test v0.1.0 [RP]", "RP display name includes v0.1.0");
-check(JSON.stringify(bpManifest?.header?.version) === "[0,1,0]" && JSON.stringify(rpManifest?.header?.version) === "[0,1,0]", "BP/RP header versions match 0.1.0");
-check(JSON.stringify(bpManifest?.modules?.[0]?.version) === "[0,1,0]" && JSON.stringify(rpManifest?.modules?.[0]?.version) === "[0,1,0]", "BP/RP module versions match 0.1.0");
+check(bpManifest?.header?.name === "GT RPG Sword Client Test v0.1.1 [BP]", "BP display name includes v0.1.1");
+check(rpManifest?.header?.name === "GT RPG Sword Client Test v0.1.1 [RP]", "RP display name includes v0.1.1");
+check(JSON.stringify(bpManifest?.header?.version) === "[0,1,1]" && JSON.stringify(rpManifest?.header?.version) === "[0,1,1]", "BP/RP header versions match 0.1.1");
+check(JSON.stringify(bpManifest?.modules?.[0]?.version) === "[0,1,1]" && JSON.stringify(rpManifest?.modules?.[0]?.version) === "[0,1,1]", "BP/RP module versions match 0.1.1");
 check(JSON.stringify(bpManifest?.header?.min_engine_version) === "[1,26,60]" && JSON.stringify(rpManifest?.header?.min_engine_version) === "[1,26,60]", "minimum engine version is 1.26.60; test target is BDS 1.26.66.1");
 
 const packUuids = [bpManifest?.header?.uuid, bpManifest?.modules?.[0]?.uuid, rpManifest?.header?.uuid, rpManifest?.modules?.[0]?.uuid].filter(Boolean).map((x) => x.toLowerCase());
 check(packUuids.length === 4 && new Set(packUuids).size === 4, "four unique BP/RP header/module UUIDs");
 const dependency = bpManifest?.dependencies?.find((entry) => entry.uuid?.toLowerCase() === rpManifest?.header?.uuid?.toLowerCase());
-check(Boolean(dependency) && JSON.stringify(dependency?.version) === "[0,1,0]", "BP dependency points to the matching RP header UUID/version");
+check(Boolean(dependency) && JSON.stringify(dependency?.version) === "[0,1,1]", "BP dependency points to the matching RP header UUID/version");
 const reverseDependency = rpManifest?.dependencies?.filter((entry) => entry.uuid?.toLowerCase() === bpManifest?.header?.uuid?.toLowerCase());
-check(reverseDependency?.length === 1 && JSON.stringify(reverseDependency[0]?.version) === "[0,1,0]", "RP dependency points back to the matching BP header UUID/version");
+check(reverseDependency?.length === 1 && JSON.stringify(reverseDependency[0]?.version) === "[0,1,1]", "RP dependency points back to the matching BP header UUID/version");
 
 const itemDefinition = item?.["minecraft:item"];
 const components = itemDefinition?.components ?? {};
@@ -253,6 +253,21 @@ check(renderControllerDoc?.format_version === "1.10.0", "render controller forma
 check((description?.render_controllers ?? []).every((id) => controllerIds.includes(id)), "attachable render controller reference resolves");
 const modelRaw = await json(modelFile);
 const originalModel = await json(originalModelFile);
+const editableRoot = modelRaw?.groups?.find((group) => group.name === "hand_mount");
+check(editableRoot?.bedrock_binding === "q.item_slot_to_bone_name(context.item_slot)", "editable Blockbench root carries the documented item-slot binding");
+function checkDisplaySenseiHold(clipName, expectedPosition, expectedRotation) {
+  const clip = modelRaw?.animations?.find((entry) => entry.name === clipName);
+  const animator = clip?.animators?.[editableRoot?.uuid];
+  const keyframes = animator?.keyframes ?? [];
+  for (const [channel, expected] of [["position", expectedPosition], ["rotation", expectedRotation]]) {
+    const keys = keyframes.filter((keyframe) => keyframe.channel === channel);
+    const key = keys[0];
+    const values = key?.data_points?.[0] ? ["x", "y", "z"].map((axis) => Number(key.data_points[0][axis])) : [];
+    check(keys.length === 1 && Number(key?.time) === 0 && values.length === 3 && expected.every((value, axis) => Math.abs(value - values[axis]) < 1e-6), `${clipName} ${channel} matches the reviewed Display Sensei pose`);
+  }
+}
+checkDisplaySenseiHold("animation.gt_rpg_visual_test.prototype_sword.hold_first_person", [-3, 21, 4], [-66, -60, -60]);
+checkDisplaySenseiHold("animation.gt_rpg_visual_test.prototype_sword.hold_third_person", [-0.5, 20.5, -0.5], [0, 0, 0]);
 const originalAttack = originalModel?.animations?.find((entry) => entry.name === "animation.tool_test_sword.attack");
 const savedAttack = modelRaw?.animations?.find((entry) => entry.name === "animation.tool_test_sword.attack");
 check(Boolean(originalAttack) && Boolean(savedAttack) && JSON.stringify(originalAttack.animators) === JSON.stringify(savedAttack.animators), "original Blockbench attack keyframes are byte-semantically preserved");
