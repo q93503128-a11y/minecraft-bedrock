@@ -4,7 +4,7 @@
 
 | ID | 이름 | 상태 | 경로 |
 | --- | --- | --- | --- |
-| EXP-001 | Topdown Shooter v0.1.1 | 스킨 실기기 확인(v0.1.0) / 카메라 수정본 재검증 대기 | [EXP-001-topdown-shooter](EXP-001-topdown-shooter/) |
+| EXP-001 | Topdown Shooter v0.1.1 | 카메라·스킨 실기기 확인 / 탑다운 조작감 문제로 종료 (소스 보존) | [EXP-001-topdown-shooter](EXP-001-topdown-shooter/) |
 
 ## 아이디어 후보 (미확정)
 
